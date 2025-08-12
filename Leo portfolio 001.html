@@ -1,0 +1,129 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Videographer portfolio showcasing cinematic projects from 2023-2025">
+    <title>Leo Liu | Videographer and Editor Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header with Showreel -->
+    <header>
+        <h1>Leo Liu</h1>
+        <p>Cinematic Videographer/Editor and Director | Bringing Stories to Life</p>
+        <div class="showreel">
+            <!-- Replace 'your-showreel-id' with your YouTube video ID -->
+            <iframe width="100%" height="400" src="https://www.youtube.com/embed/your-showreel-id" title="Showreel" frameborder="0" allowfullscreen></iframe>
+        </div>
+    </header>
+
+    <!-- Projects Section -->
+    <section class="projects">
+        <h2>HKEDB(香港教育局) Projects</h2>
+        <p>I work as Director, Videographer and Editor in following projects.</p>
+        <div class="gallery">
+            <div class="project">
+                <!-- Replace 'your-video-id-1' with your YouTube video ID -->
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/1Cy9YBOXQV8" title="Project 1" frameborder="0" allowfullscreen></iframe>
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/i0aGyrCR1Eg" title="Project 2" frameborder="0" allowfullscreen></iframe>
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/KheHi2Jlsdc" title="Project 3" frameborder="0" allowfullscreen></iframe>
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/PARpeooxx5o" title="Project 4" frameborder="0" allowfullscreen></iframe>
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/rvJcOFN297I" title="Project 5" frameborder="0" allowfullscreen></iframe>
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/zWDJ_-QFCcQ" title="Project 6" frameborder="0" allowfullscreen></iframe>
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/9DW60Rc3-Kg" title="Project 7" frameborder="0" allowfullscreen></iframe>
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/YG2nOhTFesw" title="Project 8" frameborder="0" allowfullscreen></iframe>
+                <h3>Live feed Directing and Video Shooting</h3>
+                <p>include HKEDB projects/HKAPA(香港演藝學院)'s Graduation and HKAPA Sapa dinner and some Theater performance</p>
+            </div>
+            <div class="project">
+                <!-- Replace 'your-video-id-2' with your YouTube video ID -->
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/eKhJDHH_g5g" title="Project 9" frameborder="0" allowfullscreen></iframe>
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/WzyXKM1VQ2Q" title="Project 10" frameborder="0" allowfullscreen></iframe>
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/Qwxq0AD9fSc" title="Project 11" frameborder="0" allowfullscreen></iframe>
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/SEf-F3R6wOc" title="Project 12" frameborder="0" allowfullscreen></iframe>
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/8wbWiv-3NBc" title="Project 13" frameborder="0" allowfullscreen></iframe>
+                <h3>  Animal Directing and Video Shooting</h3>
+                <p>  I work with HKLCSD(香港康文署) and products over 8 videos for kids.</p>
+            </div>
+            <div class="project">
+                <!-- Replace 'your-video-id-3' with your YouTube video ID -->
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/fl6gnlEJmHc" title="Project 14" frameborder="0" allowfullscreen></iframe>
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/WwuUMO09fHI" title="Project 15" frameborder="0" allowfullscreen></iframe>
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/d3XfJJlvDBg" title="Project 16" frameborder="0" allowfullscreen></iframe>
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/KOl_NVE3YzQ" title="Project 17" frameborder="0" allowfullscreen></iframe>
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/0JPptfFmrZA" title="Project 18" frameborder="0" allowfullscreen></iframe>
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/vK8RnkD4dkg" title="Project 19" frameborder="0" allowfullscreen></iframe>
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/NtmJNtDiv1E" title="Project 20" frameborder="0" allowfullscreen></iframe>
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/ZMY0ng-v26U" title="Project 21" frameborder="0" allowfullscreen></iframe>
+                <h3>Corporate Ads and Events photo shooting</h3>
+                <p>I work with several companys in HK ,such as Jardine House ,St. Paul's Hospital ,Vistra and etc.</p>
+            </div>
+            <div class="project">
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/tCef2egwDoo" title="Project 22" frameborder="0" allowfullscreen></iframe>
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/ADzWRxNzySg" title="Project 23" frameborder="0" allowfullscreen></iframe>
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/a9jMYvTXVN4" title="Project 24" frameborder="0" allowfullscreen></iframe>
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/_PPIWpxHv_c" title="Project 25" frameborder="0" allowfullscreen></iframe>
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/O7-pNZVawh8" title="Project 26" frameborder="0" allowfullscreen></iframe>
+                <iframe width="100%" height="200" src="https://www.youtube.com/embed/O7-pNZVawh8" title="Project 27" frameborder="0" allowfullscreen></iframe>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <h2>About Me</h2>
+        <p>I'm a videographer/Director/Editor with two years of experience ,two years ago i started as a blank canvas ,now I have evolved into a versatile and accomplished filmmaker ,excelling in directing ,cinematography ,and video editing. I passionate about crafting cinematic stories through video and photo. Specializing in corporate videos, creative shorts and long videos, music videos, ads,  I use tools like BMPCC 6K/Z190/NX5 and Adobe Premiere Pro/Adobe After Effect/Final Cut Pro/Capcut to deliver stunning visuals. Let's create something unforgettable!</p>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <h2>Contact Me</h2>
+        <p>Email: <a href="mailto:your.email@example.com">leos7882@gmail.com</a></p>
+        <p>Instagram: <a href="https://instagram.com/yourhandle">1997tilinfinity</a></p>
+        <p>Phone: <a href="tel:+1234567890">+852 91432693 / +86 13651414282</a></p>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Liu Ying Shun. All rights reserved.</p>
+    </footer>
+</body>
+</html>
